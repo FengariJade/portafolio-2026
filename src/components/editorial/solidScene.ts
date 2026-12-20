@@ -1,4 +1,5 @@
 import { gsap } from 'gsap'
+import { getMotionEnabled, subscribeToMotion } from './motionPreference'
 import {
   AmbientLight, DirectionalLight, Scene, OrthographicCamera, WebGLRenderer,
   Mesh, MeshPhysicalMaterial, IcosahedronGeometry,
@@ -30,7 +31,7 @@ export function mountSolids(root: HTMLElement) {
     scene.add(model)
     return { slot, model, context: canvas.getContext('2d'), index }
   })
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+  let motionEnabled = getMotionEnabled()
   let previous = -1
   let dirty = true
   let lastTime = 0
@@ -53,7 +54,7 @@ export function mountSolids(root: HTMLElement) {
       const parent = slot.closest<HTMLElement>('[data-title-accent], [data-design-solid]')
       if (parent && +getComputedStyle(parent).opacity < .01) continue
       model.visible = true
-      const turn = reduce.matches ? 0 : scroll * .002
+      const turn = motionEnabled ? scroll * .002 : 0
       // Keep every silhouette facing the camera; scroll only rotates in its plane.
       model.rotation.set(0, 0, index * .31 + turn * (index % 2 ? -.25 : .25))
       renderer.render(scene, camera)
@@ -67,14 +68,14 @@ export function mountSolids(root: HTMLElement) {
     slots.forEach(({slot}) => { delete slot.dataset.solidReady })
   }
   renderer.domElement.addEventListener('webglcontextlost', lost)
-  reduce.addEventListener('change', invalidate)
+  const unsubscribe = subscribeToMotion(() => { motionEnabled = getMotionEnabled(); invalidate() })
   document.addEventListener('visibilitychange', invalidate)
   gsap.ticker.add(draw)
   return () => {
     gsap.ticker.remove(draw)
     observer.disconnect()
     states.disconnect()
-    reduce.removeEventListener('change', invalidate)
+    unsubscribe()
     document.removeEventListener('visibilitychange', invalidate)
     renderer.domElement.removeEventListener('webglcontextlost', lost)
     geometry.dispose()

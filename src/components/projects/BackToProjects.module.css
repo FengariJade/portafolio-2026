@@ -26,4 +26,4 @@
 .button:hover,.button:focus-visible { color:#fff; border-color:#7a9bbf; }
 .button:hover::before,.button:focus-visible::before { opacity:1; }
 .button:focus-visible { outline:2px solid #7a9bbf; outline-offset:4px; }
-@media(prefers-reduced-motion:reduce) { .button,.button::before { transition:none; } }
+:global([data-motion='off']) .button, :global([data-motion='off']) .button::before { transition:none; }

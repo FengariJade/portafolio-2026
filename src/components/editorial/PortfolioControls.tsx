@@ -1,12 +1,13 @@
 'use client'
 
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
-import { ArrowUp, Home, Mail, Moon, Plus, Sun } from 'lucide-react'
+import { ArrowUp, Home, Mail, Moon, Play, Pause, Plus, Sun } from 'lucide-react'
 import Link from 'next/link'
 import { useLang } from '@/lib/LangContext'
 import ContactDialog from './ContactDialog'
 import ProjectBackdrop from './ProjectBackdrop'
 import { portfolioHomeRequest, portfolioLayoutEvent, projectSceneEvent } from './portfolioMotionEvents'
+import { setMotionEnabled, useMotionEnabled } from './motionPreference'
 import styles from './Editorial.module.css'
 
 type Theme = 'light' | 'dark'
@@ -21,6 +22,7 @@ export default function PortfolioControls({ children, detail = false }: { childr
   const contact = useRef<HTMLDialogElement>(null)
   const [theme, setTheme] = useState<Theme>()
   const [open, setOpen] = useState(false)
+  const motionEnabled = useMotionEnabled()
 
   useEffect(() => {
     if (detail) return
@@ -73,38 +75,42 @@ export default function PortfolioControls({ children, detail = false }: { childr
     if (!site) return
     const closeMenu = () => setOpen(false)
     if (!detail) site.addEventListener(projectSceneEvent, closeMenu)
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
     let release: (() => void) | undefined
-    let revision = 0
+    let disposed = false
 
-    async function syncMotion() {
-      const current = ++revision
-      release?.()
-      release = undefined
-      if (motionPreference.matches) return
+    async function startMotion() {
+      if (!motionEnabled) return
 
       try {
         if (detail) {
           const { initMenu } = await import('./menuMotion')
-          if (current === revision) release = initMenu(site!)
+          if (!disposed) release = initMenu(site!)
         } else {
-          const [motion] = await Promise.all([import('./portfolioMotion'), document.fonts.ready])
-          if (current === revision) release = motion.startPortfolioMotion(site!)
+          const motion = await import('./portfolioMotion')
+          const fontsReady = document.fonts?.ready
+          if (fontsReady) {
+            let timer: ReturnType<typeof setTimeout> | undefined
+            await Promise.race([fontsReady, new Promise<void>(resolve => { timer = setTimeout(resolve, 1200) })])
+            clearTimeout(timer)
+          }
+          if (disposed) return
+          release = motion.startPortfolioMotion(site!)
+          void fontsReady?.then(() => {
+            if (!disposed) site!.dispatchEvent(new Event(portfolioLayoutEvent))
+          })
         }
       } catch (error) {
         console.warn('Portfolio motion could not start', error)
       }
     }
 
-    void syncMotion()
-    motionPreference.addEventListener('change', syncMotion)
+    void startMotion()
     return () => {
-      revision++
+      disposed = true
       site.removeEventListener(projectSceneEvent, closeMenu)
-      motionPreference.removeEventListener('change', syncMotion)
       release?.()
     }
-  }, [detail])
+  }, [detail, motionEnabled])
 
   function toggleTheme() {
     const current = theme ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
@@ -137,7 +143,7 @@ export default function PortfolioControls({ children, detail = false }: { childr
   }
 
   return (
-    <div ref={root} className={styles.site} data-theme={theme} lang={lang}>
+    <div ref={root} className={styles.site} data-theme={theme} data-motion={motionEnabled === null ? undefined : motionEnabled ? 'on' : 'off'} lang={lang}>
       <div className={styles.atmosphere} aria-hidden="true"><div data-motion-iris /><div data-motion-orchid /></div>
       {!detail && <ProjectBackdrop />}
       <div className={styles.pointer} data-motion-pointer aria-hidden="true" />
@@ -208,6 +214,17 @@ export default function PortfolioControls({ children, detail = false }: { childr
             aria-label={es ? 'Switch to English' : 'Cambiar a español'}
           >
             {es ? 'EN' : 'ES'}
+          </button>
+          <button
+            type="button"
+            className={`${styles.menuOption} ${styles.menuMotion}`}
+            data-menu-option
+            tabIndex={open ? 0 : -1}
+            onClick={() => setMotionEnabled(!motionEnabled)}
+            aria-label={motionEnabled ? (es ? 'Desactivar animaciones' : 'Disable animations') : (es ? 'Activar animaciones' : 'Enable animations')}
+            title={motionEnabled ? (es ? 'Desactivar animaciones' : 'Disable animations') : (es ? 'Activar animaciones' : 'Enable animations')}
+          >
+            {motionEnabled ? <Pause size={19} aria-hidden="true" /> : <Play size={19} aria-hidden="true" />}
           </button>
         </div>
       </div>

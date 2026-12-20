@@ -178,9 +178,7 @@
   .viewerStage .thumbnailRail, .viewerStage .viewerArrows { opacity: 1; }
   .viewerStage .thumbnailRail, .viewerStage .viewerArrows button { pointer-events: auto; }
 }
-@media(prefers-reduced-motion: reduce) {
-  .viewer, .viewerStage, .viewerStage .thumbnailRail, .viewerStage .viewerArrows { transition: none; }
-  .captureImage[data-slide-state="incoming"], .captureImage[data-slide-state="outgoing"] { animation: none; }
-  .captureImage[data-slide-state="outgoing"] { visibility: hidden; }
-}
+:global([data-motion="off"]) :is(.viewer, .viewerStage, .viewerStage .thumbnailRail, .viewerStage .viewerArrows) { transition: none; }
+:global([data-motion="off"]) .captureImage:is([data-slide-state="incoming"], [data-slide-state="outgoing"]) { animation: none; }
+:global([data-motion="off"]) .captureImage[data-slide-state="outgoing"] { visibility: hidden; }
 

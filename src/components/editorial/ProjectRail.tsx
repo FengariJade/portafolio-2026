@@ -8,6 +8,7 @@ import { useLang } from '@/lib/LangContext'
 import { projectStudies } from '@/data/caseStudies'
 import { ProjectMotif } from './ProjectDecorations'
 import { projectScrollRequest } from './portfolioMotionEvents'
+import { getMotionEnabled } from './motionPreference'
 import styles from './Editorial.module.css'
 
 const allProjects = projectStudies
@@ -119,7 +120,7 @@ export default function ProjectRail() {
     const resize = new ResizeObserver(updateBounds)
     function restoreCard() {
       if (!rail) return
-      const pin = window.matchMedia('(min-width: 768px) and (min-height: 560px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const pin = window.matchMedia('(min-width: 768px) and (min-height: 560px)').matches && getMotionEnabled()
       if (pin) return
       const slug = window.location.hash.slice('#project-'.length)
       if (!window.location.hash.startsWith('#project-')) return
@@ -161,7 +162,7 @@ export default function ProjectRail() {
     const next = direction === 1
       ? positions.find(position => position > rail.scrollLeft + 2)
       : positions.reverse().find(position => position < rail.scrollLeft - 2)
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduce = !getMotionEnabled()
     if (next === undefined) return
     const request = new CustomEvent(projectScrollRequest, { detail: next, cancelable: true })
     if (rail.dispatchEvent(request)) rail.scrollTo({ left: next, behavior: reduce ? 'instant' : 'smooth' })

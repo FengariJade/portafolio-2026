@@ -36,6 +36,14 @@
   color-scheme: dark;
 }
 
+.site[data-motion='off'] *, .site[data-motion='off'] *::before, .site[data-motion='off'] *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: .001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+}
+
 @media (prefers-color-scheme: dark) {
   .site:not([data-theme]) {
     --paper: #131313;
@@ -120,7 +128,7 @@
 .cornerMenu {
   --menu-size: clamp(56px, 5.2vw, 70px);
   --menu-option-size: clamp(46px, 4vw, 53px);
-  --menu-radius: clamp(108px, 10vw, 135px);
+  --menu-radius: clamp(126px, 12vw, 154px);
   --menu-inset: clamp(16px, 3.2vw, 42px);
   position: fixed;
   right: max(var(--menu-inset), env(safe-area-inset-right));
@@ -157,9 +165,10 @@
   visibility: hidden;
 }
 .menuHome { left: calc(50% - var(--menu-radius)); }
-.menuContact { left: calc(50% - var(--menu-radius) * .866); top: calc(50% - var(--menu-radius) * .5); }
-.menuTheme { left: calc(50% - var(--menu-radius) * .5); top: calc(50% - var(--menu-radius) * .866); }
-.menuLanguage { top: calc(50% - var(--menu-radius)); font: 700 .75rem/1 var(--mono); }
+.menuContact { left: calc(50% - var(--menu-radius) * .924); top: calc(50% - var(--menu-radius) * .383); }
+.menuTheme { left: calc(50% - var(--menu-radius) * .707); top: calc(50% - var(--menu-radius) * .707); }
+.menuLanguage { left: calc(50% - var(--menu-radius) * .383); top: calc(50% - var(--menu-radius) * .924); font: 700 .75rem/1 var(--mono); }
+.menuMotion { top: calc(50% - var(--menu-radius)); }
 .menuOption:hover { background: var(--orchid); color: #171717; }
 .cornerMenu[data-menu-open='true'] .menuOption { visibility: visible; opacity: 1; pointer-events: auto; }
 .cornerMenu[data-menu-open='true']:not([data-menu-motion]) .menuButton svg { rotate: 45deg; }
@@ -198,11 +207,9 @@
 .heroScrollHint svg { display: block; width: 28px; }
 .heroScrollLabel { font-size: .75rem; font-weight: 500; line-height: 1; }
 .heroScrollHint[data-scrolled] { opacity: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .heroScrollHint { transition: opacity .22s ease, transform .22s ease; }
-  .heroScrollHint[data-scrolled] { transform: translateY(6px); }
-  .heroScrollHint:not([data-scrolled]) circle { animation: scrollWheel 1.7s ease-in-out infinite; }
-}
+.site[data-motion='on'] .heroScrollHint { transition: opacity .22s ease, transform .22s ease; }
+.site[data-motion='on'] .heroScrollHint[data-scrolled] { transform: translateY(6px); }
+.site[data-motion='on'] .heroScrollHint:not([data-scrolled]) circle { animation: scrollWheel 1.7s ease-in-out infinite; }
 @keyframes scrollWheel {
   0%, 12% { transform: translateY(0); opacity: 1; }
   70%, 100% { transform: translateY(10px); opacity: 0; }
@@ -265,9 +272,7 @@
 .folderDrop { position: absolute; left: 50%; top: calc(50% - var(--folder-width) * .1); pointer-events: none; }
 /* Place the real board at the stage's landing point without cloning its content. */
 .knowledge:has(.knowledgeStage[data-workspace]) .knowledgeContent { position: relative; z-index: 1; margin-top: -100svh; padding-top: clamp(24px, 4vw, 64px); }
-@media (prefers-reduced-motion: no-preference) {
-  .knowledgeStage[data-workspace='idle'] .workspaceToolInner { animation: toolFloat 5s ease-in-out var(--tool-delay) infinite; }
-}
+.site[data-motion='on'] .knowledgeStage[data-workspace='idle'] .workspaceToolInner { animation: toolFloat 5s ease-in-out var(--tool-delay) infinite; }
 @keyframes toolFloat { 50% { transform: translateY(-6px); } }
 
 .section {
@@ -575,9 +580,9 @@
 .designCaption > span { color: var(--muted); }
 .designCaption h4 { font-size: clamp(1.6rem, 3.3vw, 3.6rem); font-weight: 650; letter-spacing: -.05em; line-height: 1.04; margin-block: 8px 14px; }
 .designCaption p { color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 62ch; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .designArtwork img { transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
-  .designCard:hover .designArtwork img { transform: scale(1.045); }
+@media (hover: hover) {
+  .site[data-motion='on'] .designArtwork img { transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+  .site[data-motion='on'] .designCard:hover .designArtwork img { transform: scale(1.045); }
 }
 
 .footer {
@@ -648,24 +653,22 @@
 .wordmark { margin-top: clamp(17px, 4vw, 56px); padding: .06em .04em .22em; font-size: clamp(2.45rem, 13.2vw, 14rem); font-weight: 650; white-space: nowrap; line-height: 1.04; letter-spacing: -.075em; text-align: center; }
 .wordmark em { letter-spacing: -.06em; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .site [data-magnetic] {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-  }
-  .site [data-magnetic]::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background: var(--ink);
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path .34s cubic-bezier(.2,.75,.25,1);
-  }
-  .site [data-magnetic]:hover { background: transparent; color: var(--paper); }
-  .site [data-magnetic]:hover::before { clip-path: inset(0); }
+.site[data-motion='on'] [data-magnetic] {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
 }
+.site[data-motion='on'] [data-magnetic]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--ink);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .34s cubic-bezier(.2,.75,.25,1);
+}
+.site[data-motion='on'] [data-magnetic]:hover { background: transparent; color: var(--paper); }
+.site[data-motion='on'] [data-magnetic]:hover::before { clip-path: inset(0); }
 
 @media (max-width: 767px) {
   .heroCopy { grid-column: 1 / -1; padding-bottom: 24px; }
@@ -735,10 +738,8 @@
 .projectScroll[data-scroll-driven] .projectEnter { display: inline-flex; align-items: center; gap: 8px; padding: 7px 3px; color: var(--ink); background: none; font-weight: 650; }
 .projectScroll[data-project-phase='intro'] .projectEnter:not(:hover, :focus-visible) { animation: projectPulse 2.8s ease-in-out infinite; }
 @keyframes projectPulse { 50% { opacity: .52; } }
-@media (prefers-reduced-motion: reduce) {
-  .projectScroll[data-project-phase='intro'] .projectEnter { animation: none; }
-  .projectScroll[data-scroll-driven] .titleAccents { display: none; }
-}
+.site[data-motion='off'] .projectScroll[data-project-phase='intro'] .projectEnter { animation: none; }
+.site[data-motion='off'] .projectScroll[data-scroll-driven] .titleAccents { display: none; }
 .projectScroll[data-scroll-driven] .projectRail {
   display: flex;
   flex-direction: column;

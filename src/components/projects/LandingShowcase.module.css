@@ -207,4 +207,4 @@
   .timeline { grid-template-columns:1fr 1fr; gap:2rem 1rem; }
   .signalStrip { justify-content:flex-start; }
 }
-@media(prefers-reduced-motion:reduce) { .page * { animation:none!important; transition:none!important; } }
+:global([data-motion='off']) .page * { animation:none!important; transition:none!important; }

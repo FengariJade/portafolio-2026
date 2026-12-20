@@ -12,6 +12,7 @@ import { projectStudies } from '@/data/caseStudies'
 import { getCaptureGroups, getProductNarrative } from '@/data/projectNarratives'
 import type { ProjectStudy } from '@/data/priorityStudies'
 import PortfolioControls from '../editorial/PortfolioControls'
+import { useMotionEnabled } from '../editorial/motionPreference'
 import CaptureViewer from './CaptureViewer'
 import styles from './CaseStudy.module.css'
 
@@ -20,6 +21,7 @@ export default function CaseStudy({ project, children }: { project: ProjectStudy
   const es = lang === 'es'
   const locale = es ? 0 : 1
   const [demoOpen, setDemoOpen] = useState(false)
+  const motionEnabled = useMotionEnabled()
   const detailRoot = useRef<HTMLElement>(null)
   const narrative = getProductNarrative(project)
   const { system, website } = getCaptureGroups(project)
@@ -30,14 +32,14 @@ export default function CaseStudy({ project, children }: { project: ProjectStudy
 
   useEffect(() => {
     const root = detailRoot.current
-    if (!root || demoOpen) return
+    if (!root || demoOpen || !motionEnabled) return
     let disposed = false
     let cleanup: (() => void) | undefined
     void import('./caseStudyMotion').then(({ mountCaseStudyMotion }) => {
       if (!disposed) cleanup = mountCaseStudyMotion(root)
     }).catch(error => console.warn('Case study motion could not start', error))
     return () => { disposed = true; cleanup?.() }
-  }, [project.slug, demoOpen])
+  }, [project.slug, demoOpen, motionEnabled])
 
   function toggleDemo(open: boolean) {
     setDemoOpen(open)

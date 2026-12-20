@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } f
 import Image from 'next/image'
 import { ArrowLeft, ArrowRight, Expand, Moon, Pause, Play, Sun, X } from 'lucide-react'
 import type { ProjectCapture } from '@/data/priorityStudies'
+import { useMotionEnabled } from '../editorial/motionPreference'
 import styles from './CaseStudy.module.css'
 
 type SlideDirection = 1 | -1
@@ -40,7 +41,9 @@ export default function CaptureViewer({ captures, title, es }: { captures: Proje
   const locale = es ? 0 : 1
   const [carousel, setCarousel] = useState<CarouselState>({ active: 0, previous: null, pending: null, direction: 1 })
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
-  const [paused, setPaused] = useState(false)
+  const motionEnabled = useMotionEnabled()
+  const [pauseChoice, setPauseChoice] = useState<boolean | null>(null)
+  const paused = pauseChoice ?? motionEnabled !== true
   const [controlsVisible, setControlsVisible] = useState(false)
   const [keyboardActive, setKeyboardActive] = useState(false)
   const [inView, setInView] = useState(false)
@@ -59,8 +62,6 @@ export default function CaptureViewer({ captures, title, es }: { captures: Proje
   const slideDirection = direction > 0 ? 'forward' : 'backward'
 
   useEffect(() => {
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (motion.matches) setPaused(true)
     const observer = new IntersectionObserver(entries => setInView(entries[0].isIntersecting), { threshold: .2 })
     if (stage.current) observer.observe(stage.current)
     return () => {
@@ -87,13 +88,13 @@ export default function CaptureViewer({ captures, title, es }: { captures: Proje
   useEffect(() => {
     if (previous === null) return
     const finish = () => setCarousel(current => current.previous === previous ? { ...current, previous: null } : current)
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!motionEnabled) {
       finish()
       return
     }
     const timer = setTimeout(finish, 560)
     return () => clearTimeout(timer)
-  }, [previous, selected])
+  }, [previous, selected, motionEnabled])
 
   useEffect(() => {
     for (const container of [stage.current, dialog.current]) {
@@ -204,7 +205,7 @@ export default function CaptureViewer({ captures, title, es }: { captures: Proje
             <button type="button" aria-pressed={theme === 'light'} onClick={() => changeTheme('light')}><Sun size={16} />{es ? 'Claro' : 'Light'}</button>
             <button type="button" aria-pressed={theme === 'dark'} onClick={() => changeTheme('dark')}><Moon size={16} />{es ? 'Oscuro' : 'Dark'}</button>
           </div>}
-          {count > 1 && <button type="button" className={styles.roundButton} onClick={() => setPaused(value => !value)} aria-label={paused ? (es ? 'Reproducir capturas' : 'Play screenshots') : (es ? 'Pausar capturas' : 'Pause screenshots')} title={paused ? (es ? 'Reproducir' : 'Play') : (es ? 'Pausar' : 'Pause')}>{paused ? <Play size={17} /> : <Pause size={17} />}</button>}
+          {count > 1 && <button type="button" className={styles.roundButton} onClick={() => setPauseChoice(!paused)} aria-label={paused ? (es ? 'Reproducir capturas' : 'Play screenshots') : (es ? 'Pausar capturas' : 'Pause screenshots')} title={paused ? (es ? 'Reproducir' : 'Play') : (es ? 'Pausar' : 'Pause')}>{paused ? <Play size={17} /> : <Pause size={17} />}</button>}
           <button type="button" className={styles.roundButton} onClick={openImage} aria-label={es ? 'Ampliar captura' : 'Enlarge screenshot'}><Expand size={18} /></button>
         </div>
       </div>

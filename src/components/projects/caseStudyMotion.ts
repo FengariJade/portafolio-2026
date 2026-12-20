@@ -6,11 +6,10 @@ export function mountCaseStudyMotion(root: HTMLElement) {
   const media = gsap.matchMedia()
 
   media.add({
-    motion: '(prefers-reduced-motion: no-preference)',
+    all: 'all',
     compact: '(max-width: 740px)',
   }, context => {
-    if (!context.conditions?.motion) return
-    const compact = Boolean(context.conditions.compact)
+    const compact = Boolean(context.conditions?.compact)
     const entries: { element: HTMLElement; timeline: gsap.core.Timeline }[] = []
 
     function reveal(element: HTMLElement, start = 'top 86%') {
@@ -210,7 +209,7 @@ export function mountCaseStudyMotion(root: HTMLElement) {
     }
     const resize = new ResizeObserver(refresh)
     resize.observe(root)
-    void document.fonts.ready.then(() => { if (!disposed) refresh() })
+    void document.fonts?.ready.then(() => { if (!disposed) refresh() })
     return () => {
       disposed = true
       clearTimeout(refreshTimer)
