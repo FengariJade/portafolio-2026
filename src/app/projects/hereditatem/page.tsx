@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import CaseStudy from '@/components/projects/CaseStudy'
+import { getProjectStudy } from '@/data/caseStudies'
 import HereditatemShowcase from '@/components/projects/hereditatem/HereditatemShowcase'
 
 export const metadata: Metadata = {
@@ -7,5 +9,6 @@ export const metadata: Metadata = {
 }
 
 export default function HereditatemPage() {
-  return <HereditatemShowcase />
+  return <CaseStudy project={getProjectStudy('hereditatem')}><HereditatemShowcase /></CaseStudy>
 }
+

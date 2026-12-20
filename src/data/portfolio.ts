@@ -4,7 +4,7 @@ import { newProjects } from './newProjects'
 export const studies = [
   {
     title: 'Secundaria (Argentina) / High School (Argentina)',
-    place: 'Escuela Carlos Guido y Spano 625 Rosario - Titulo Tecnico en Multimedia, Arte y Diseno',
+    place: 'Escuela Carlos Guido y Spano 625, Rosario. Título técnico en Multimedia, Arte y Diseño. / Escuela Carlos Guido y Spano 625, Rosario. Technical diploma in Multimedia, Art and Design.',
     period: '2015 - 2021',
   },
   {
@@ -14,44 +14,50 @@ export const studies = [
   },
   {
     title: 'Facultad / University',
-    place: 'Escuela Superior de Diseno Rosario / Rosario Design School',
+    place: 'Escuela Superior de Diseño Rosario / Rosario Design School',
     period: '2021 - 2023',
   },
 ]
 
 // Experience
+export const experienceStats = [
+  { value: 4, label: 'exp.years' },
+  { value: 15, label: 'exp.clients' },
+  { value: 20, label: 'exp.projects' },
+]
+
 export const experiences = [
   {
     company: 'Bartech',
-    descEs: 'Desarrollador frontend y disenador UI/UX especializado en la creacion de aplicaciones web modernas, escalables y centradas en la experiencia del usuario. Con dominio de Angular, React y TypeScript, construyo interfaces complejas que combinan arquitectura solida con diseno intuitivo.',
+    descEs: 'Desarrollador frontend y diseñador UI/UX especializado en la creación de aplicaciones web modernas, escalables y centradas en la experiencia del usuario. Con dominio de Angular, React y TypeScript, construyo interfaces complejas que combinan arquitectura sólida con diseño intuitivo.',
     descEn: 'Frontend developer and UI/UX designer specialized in modern, scalable, user-centric web applications. Using Angular, React and TypeScript, I build complex interfaces combining solid architecture with intuitive design.',
     period: '26/3/2025 - Present',
     tag: 'current',
   },
   {
     company: 'PuertosOnline',
-    descEs: 'Desarrollo de aplicaciones web de gestion empresarial, abarcando el diseno y la implementacion frontend con Angular. Codigo estructurado bajo arquitecturas escalables y sostenibles, integracion de APIs REST. Diseno responsivo adaptado a multiples dispositivos.',
+    descEs: 'Desarrollo de aplicaciones web de gestión empresarial, abarcando el diseño y la implementación frontend con Angular. Código estructurado bajo arquitecturas escalables y sostenibles, integración de APIs REST. Diseño responsivo adaptado a múltiples dispositivos.',
     descEn: 'Development of business management web apps, covering design and frontend implementation with Angular. Structured code under scalable architectures, REST API integration, responsive design across devices.',
     period: '10/9/2023 - 15/3/2024',
     tag: 'job',
   },
   {
     company: 'CerealNet',
-    descEs: 'Diseno y reconstruccion de paginas web y aplicaciones con codigo escalable y sostenible, adaptadas a multiples dispositivos y optimizadas para motores de busqueda.',
+    descEs: 'Diseño y reconstrucción de páginas web y aplicaciones con código escalable y sostenible, adaptadas a múltiples dispositivos y optimizadas para motores de búsqueda.',
     descEn: 'Design and reconstruction of websites and apps with scalable, sustainable code, adapted to multiple devices and optimized for search engines.',
     period: '29/10/2024+',
     tag: 'freelance',
   },
   {
     company: 'Vape Station',
-    descEs: 'Empresa lider en el rubro del vapeo. Responsable del desarrollo de piezas graficas para redes sociales, banners web, carteles promocionales y montajes fotograficos de producto.',
+    descEs: 'Empresa líder en el rubro del vapeo. Responsable del desarrollo de piezas gráficas para redes sociales, banners web, carteles promocionales y montajes fotográficos de producto.',
     descEn: 'Leading vaping company. Responsible for developing graphic pieces for social media, web banners, promotional posters and product photo compositions.',
     period: '1/9/2024 - 1/2/2025',
     tag: 'freelance',
   },
   {
     company: 'Food Prime',
-    descEs: 'Empresa del rubro de comida rapida. Responsable del desarrollo de piezas graficas para redes sociales, material impreso, identidad de marca y otros requerimientos visuales.',
+    descEs: 'Empresa del rubro de comida rápida. Responsable del desarrollo de piezas gráficas para redes sociales, material impreso, identidad de marca y otros requerimientos visuales.',
     descEn: 'Fast food company. Responsible for graphic pieces for social media, print materials, brand identity and other visual requirements.',
     period: '13/5/2024',
     tag: 'freelance',
@@ -121,46 +127,6 @@ export const moreProjects: Array<{
 } & CaseStudyFields> = [
   ...newProjects,
   {
-    name: 'FLOTEX',
-    url: '/projects/flotex',
-    ctaEs: 'Ver case study',
-    ctaEn: 'View case study',
-    image: '/image/projects/flotex.webp',
-    stack: ['Angular', 'Tailwind CSS', 'TypeScript'],
-    descEs: 'App de tracking de camiones en tiempo real con gestion de conductores, seguimiento de rutas y creacion de paquetes para el transporte de productos.',
-    descEn: 'Real-time truck tracking app with driver management, route tracking, and package creation for product transport.',
-    problemEs: 'Habia que mostrar mucha informacion operativa en tiempo real sin volver pesada la lectura: ubicacion, rutas, conductores y estado logistico.',
-    problemEn: 'The product needed to show a lot of real-time operational information without making it hard to read: location, routes, drivers, and logistics status.',
-    roleEs: 'Trabaje en el frontend de la plataforma, priorizando claridad visual, lectura rapida y consistencia entre paneles y herramientas de seguimiento.',
-    roleEn: 'I worked on the platform frontend, prioritizing visual clarity, fast scanning, and consistency across tracking panels and tools.',
-    solutionEs: 'Disene una interfaz orientada a control operativo, con jerarquias claras y vistas que ayudan a entender el estado de la flota de un vistazo.',
-    solutionEn: 'I designed an operations-focused interface with clear hierarchy and views that help users understand fleet status at a glance.',
-    resultEs: 'Se logro una experiencia mas ordenada para una app compleja, capaz de sostener seguimiento continuo y toma de decisiones rapida.',
-    resultEn: 'The result was a more organized experience for a complex app, able to support continuous tracking and fast decision-making.',
-    quoteEs: 'Flotex es uno de esos proyectos que crecen con uno. Gestion de flotas, scanners moviles e integracion con APIs REST: un ecosistema completo que se adapto a multiples contextos de trabajo.',
-    quoteEn: 'Flotex is one of those projects that grows with you. Fleet management, mobile scanners, and REST API integration: a complete ecosystem that adapted to multiple work contexts.',
-  },
-  {
-    name: 'BARTECH FIELD',
-    url: '/projects/bartech-field',
-    ctaEs: 'Ver case study',
-    ctaEn: 'View case study',
-    image: '/image/projects/bartech-field-ej.webp',
-    stack: ['Angular 20', 'Field logistics', 'Dashboards', 'Mock data'],
-    descEs: 'Sistema interno para gestion de proyectos de campo, sedes, cuadrillas, manifiestos, monitoreo operativo y planificacion de rutas dentro de una sola interfaz.',
-    descEn: 'Internal platform for managing field projects, venues, crews, manifests, operational monitoring, and route planning inside a single interface.',
-    problemEs: 'El producto debia concentrar mucha operacion real en un solo sistema sin perder claridad: proyectos, monitoreo, rutas, sedes y seguimiento de cuadrillas.',
-    problemEn: 'The product needed to bring a large amount of real operational work into one system without losing clarity: projects, monitoring, routes, venues, and crew follow-up.',
-    roleEs: 'Trabaje en el frontend y en la organizacion visual del producto para que equipos de logistica, supervision y coordinacion pudieran navegar procesos complejos con menos friccion.',
-    roleEn: 'I worked on the frontend and on the products visual organization so logistics, supervision, and coordination teams could navigate complex processes with less friction.',
-    solutionEs: 'La interfaz se estructuro en modulos y vistas especializadas para dashboard, monitoreo por estados, proyectos activos y planificacion espacial de rutas.',
-    solutionEn: 'The interface was structured into modules and specialized views for dashboards, status-based monitoring, active projects, and spatial route planning.',
-    resultEs: 'El resultado fue una base visual solida para un sistema interno de alta complejidad, lista para control, seguimiento y toma de decisiones.',
-    resultEn: 'The result was a solid visual foundation for a highly complex internal system, ready for control, follow-up, and decision-making.',
-    quoteEs: 'Bartech Field exigio pensar mas alla de una sola pantalla: habia que conectar operaciones, equipos, sedes y tiempos en una experiencia coherente.',
-    quoteEn: 'Bartech Field required thinking beyond a single screen: operations, teams, venues, and timelines all had to connect inside one coherent experience.',
-  },
-  {
     name: 'NOUZ - INTRANET',
     url: '/projects/nouz-intranet',
     ctaEs: 'Ver case study',
@@ -179,26 +145,6 @@ export const moreProjects: Array<{
     resultEn: 'The result was a more approachable and usable internal tool, capable of integrating everyday features with a coherent visual narrative.',
     quoteEs: 'NOUZ Intranet fue un experimento genuino: explorar como integrar IA en tareas cotidianas de forma natural. Termine usandola yo mismo durante el desarrollo.',
     quoteEn: 'NOUZ Intranet was a genuine experiment: exploring how to integrate AI into everyday tasks naturally. I ended up using it myself during development.',
-  },
-  {
-    name: 'BARTECH',
-    url: '/projects/bartech',
-    ctaEs: 'Ver case study',
-    ctaEn: 'View case study',
-    image: '/image/projects/bartech.webp',
-    stack: ['Next.js', 'React', 'Tailwind CSS', 'next-international'],
-    descEs: 'Sitio corporativo de Bartech orientado a presentar servicios, portafolio y propuesta de valor con una narrativa institucional clara y una presencia visual fuerte.',
-    descEn: 'Bartech corporate website focused on presenting services, portfolio, and value proposition with a clear institutional narrative and a strong visual presence.',
-    problemEs: 'Habia que mostrar muchas capacidades tecnicas sin saturar la lectura ni perder el tono corporativo y confiable de la marca.',
-    problemEn: 'The challenge was presenting many technical capabilities without overwhelming the layout or losing the brands corporate and trustworthy tone.',
-    roleEs: 'Me encargue del frontend y de la estructura visual del sitio para que la propuesta comercial se sintiera solida, clara y escalable.',
-    roleEn: 'I handled the frontend and visual structure so the commercial proposition would feel solid, clear, and scalable.',
-    solutionEs: 'Ordene home, servicios y portafolio como un recorrido de confianza, combinando jerarquia visual, contenido comercial y una experiencia bilingue consistente.',
-    solutionEn: 'I organized the home, services, and portfolio as a trust-building journey, combining visual hierarchy, commercial content, and a consistent bilingual experience.',
-    resultEs: 'El resultado fue una web institucional mas madura y convincente, capaz de comunicar expertise sin volverse rigida.',
-    resultEn: 'The result was a more mature and convincing corporate website, able to communicate expertise without becoming rigid.',
-    quoteEs: 'Bartech me dejo trabajar el lado mas estrategico del frontend: no solo construir pantallas, sino ordenar un discurso comercial completo.',
-    quoteEn: 'Bartech let me work on the more strategic side of frontend: not just building screens, but shaping a full commercial narrative.',
   },
   {
     name: 'NOUZ - WEBSITE',
@@ -235,3 +181,4 @@ export const uiuxProjects = [
     descEn: 'A complete prototype of a sports mobile app that solves the classic problem of someone missing a match. Go Play allows users to find and hire available players, book courts, manage payments, and rate teammates.',
   },
 ]
+

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import CaseStudy from '@/components/projects/CaseStudy'
+import { getProjectStudy } from '@/data/caseStudies'
 import NouzWebsiteShowcase from '@/components/projects/nouz-website/NouzWebsiteShowcase'
 
 export const metadata: Metadata = {
@@ -7,5 +9,6 @@ export const metadata: Metadata = {
 }
 
 export default function NouzWebsitePage() {
-  return <NouzWebsiteShowcase />
+  return <CaseStudy project={getProjectStudy('nouz-website')}><NouzWebsiteShowcase /></CaseStudy>
 }
+

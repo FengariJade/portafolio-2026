@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import CaseStudy from '@/components/projects/CaseStudy'
+import { getProjectStudy } from '@/data/caseStudies'
 import DaloShowcase from '@/components/projects/dalo/DaloShowcase'
 
 export const metadata: Metadata = {
@@ -7,5 +9,6 @@ export const metadata: Metadata = {
 }
 
 export default function DaloPage() {
-  return <DaloShowcase />
+  return <CaseStudy project={getProjectStudy('dalo')}><DaloShowcase /></CaseStudy>
 }
+

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { useLang } from '@/lib/LangContext'
 import { useGsapReveal } from '@/hooks/useGsap'
-import { experiences } from '@/data/portfolio'
+import { experiences, experienceStats } from '@/data/portfolio'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -54,11 +54,7 @@ export default function Experience() {
 
         {/* Stats — blob/pill style */}
         <div data-reveal className="grid grid-cols-3 gap-6 mb-16">
-          {[
-            { number: '4',  label: t('exp.years') },
-            { number: '15', label: t('exp.clients') },
-            { number: '20',  label: t('exp.projects') },
-          ].map(({ number, label }) => (
+          {experienceStats.map(({ value, label }) => (
             <div key={label} className="flex flex-col items-center gap-3">
               {/* Blob pill */}
               <div
@@ -74,7 +70,7 @@ export default function Experience() {
                   className="text-white text-5xl md:text-6xl"
                   style={{ fontFamily: "'MinionPro', serif", fontWeight: 700 }}
                 >
-                  {number}
+                  {value}
                 </p>
               </div>
               {/* Label */}
@@ -82,7 +78,7 @@ export default function Experience() {
                 className="text-center text-sm font-semibold"
                 style={{ fontFamily: "'MyriadPro', sans-serif", color: '#2563C4' }}
               >
-                {label}
+                {t(label)}
               </p>
             </div>
           ))}

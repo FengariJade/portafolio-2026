@@ -5,33 +5,14 @@ import { useEffect, useRef } from 'react'
 import { useLang } from '@/lib/LangContext'
 import { useGsapReveal } from '@/hooks/useGsap'
 import { skills } from '@/data/portfolio'
+import { skillIcons } from '@/data/skillIcons'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const iconMap: Record<string, string> = {
-  'HTML 5':      '/icons/html.svg',
-  'CSS 3':       '/icons/css3.svg',
-  'JavaScript':  '/icons/javascript.svg',
-  'TypeScript':  '/icons/typescript.svg',
-  'Angular':     '/icons/angular.svg',
-  'React':       '/icons/react.svg',
-  'Next.js':     '/icons/next.svg',
-  'Vue':         '/icons/vue.svg',
-  'Astro':       '/icons/astro.svg',
-  'Tailwind CSS':'/icons/tailwind.svg',
-  'Bootstrap':   '/icons/bootstrap.svg',
-  'GSAP':        '/icons/gsap.svg',
-  'Framer':      '/icons/framer.svg',
-  'Figma':       '/icons/figma.svg',
-  'Photoshop':   '/icons/photoshop.svg',
-  'Illustrator': '/icons/illustrator.svg',
-  'WordPress':   '/icons/wordpress.svg',
-}
-
 function SkillBadge({ name }: { name: string }) {
-  const src = iconMap[name]
+  const src = skillIcons[name]
   return (
     <div className="flex flex-col items-center gap-2 group cursor-default">
       <div

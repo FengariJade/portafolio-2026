@@ -6,39 +6,9 @@ import { useLang } from '@/lib/LangContext'
 import { useGsapReveal } from '@/hooks/useGsap'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { designWork as allSlides } from '@/data/designWork'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const allSlides = [
-  {
-    name: 'Ewallaú',
-    category: 'Diseño UI/UX',
-    image: '/image/projects/ewallú.webp',
-    descEs: 'Prototipo completo en Figma de una app móvil de turismo comunitario que conecta viajeros con comunidades locales. Permite explorar destinos, compartir experiencias, dejar reseñas y descubrir la cultura de cada lugar, dando visibilidad a comunidades que pocas veces aparecen en el mapa. El flujo cubre desde el onboarding hasta el social feed, escaneo QR y perfil del usuario, bajo una identidad visual colorida que refleja la calidez de las comunidades que representa.',
-    descEn: 'Complete Figma prototype of a community tourism mobile app connecting travelers with local communities. Explore destinations, share experiences, leave reviews and discover local culture. Flow covers onboarding through social feed, QR scanning and user profile.',
-  },
-  {
-    name: 'Go Play',
-    category: 'Diseño UI/UX',
-    image: '/image/projects/GoPlay.webp',
-    descEs: 'Prototipo completo de una app móvil deportiva que resuelve el clásico problema de que alguien falte al partido. Go Play permite encontrar y contratar jugadores disponibles, reservar canchas, gestionar pagos con Yape, Plin o tarjeta, y calificar con estrellas a quienes juegan contigo. Todo esto potenciado con gamificación que incentiva la participación y construye una comunidad competitiva. El flujo completo fue prototipado con navegación interactiva sobre una identidad visual oscura en tonos violeta que transmite energía y dinamismo.',
-    descEn: 'Complete prototype of a sports mobile app that solves the classic problem of someone missing the game. Go Play lets you find and hire available players, book courts, manage payments with Yape, Plin or card, and rate those you play with. All powered by gamification that incentivizes participation and builds a competitive community.',
-  },
-  {
-    name: 'Bartech',
-    category: 'Diseño Gráfico',
-    image: '/image/projects/bartechdesign.webp',
-    descEs: 'En Bartech, además del desarrollo frontend, participé en la creación de piezas gráficas para comunicación digital: publicaciones para redes sociales, banners promocionales, historias y campañas de mailing. Estas tareas se complementaron con trabajos de maquetación web y apoyo en distintos requerimientos del equipo, lo que me permitió desenvolverme tanto en el área de diseño visual como en el ámbito técnico del desarrollo.',
-    descEn: 'At Bartech, in addition to frontend development, I contributed to the creation of graphic pieces for digital communication: social media posts, promotional banners, stories and mailing campaigns. These tasks were complemented with web layout work and support for various team requirements.',
-  },
-  {
-    name: 'Food Prime',
-    category: 'Diseño Gráfico',
-    image: '/image/projects/foodPrime.webp',
-    descEs: 'En Food Prime trabajé en la construcción de su identidad visual para redes sociales, desarrollando piezas gráficas que reforzaran la presencia de la marca y su comunicación con el público. A partir de esta identidad se crearon publicaciones, promociones y materiales visuales que ayudaron a mantener una línea estética consistente mientras la marca evolucionaba en su actividad diaria.',
-    descEn: 'At Food Prime I worked on building the brand visual identity for social media, developing graphic pieces that strengthened the brand presence and communication with its audience. Posts, promotions and visual materials were created to maintain a consistent aesthetic while the brand evolved.',
-  },
-];
 
 export default function DesignSection() {
   const { lang, t } = useLang()

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import CaseStudy from '@/components/projects/CaseStudy'
+import { getProjectStudy } from '@/data/caseStudies'
 import CrmSatShowcase from '@/components/projects/crm-sat/CrmSatShowcase'
 
 export const metadata: Metadata = {
@@ -7,5 +9,6 @@ export const metadata: Metadata = {
 }
 
 export default function CrmSatPage() {
-  return <CrmSatShowcase />
+  return <CaseStudy project={getProjectStudy('crm-sat')}><CrmSatShowcase /></CaseStudy>
 }
+

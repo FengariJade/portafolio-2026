@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import CaseStudy from '@/components/projects/CaseStudy'
+import { getProjectStudy } from '@/data/caseStudies'
 import InTimeShowcase from '@/components/projects/intime/InTimeShowcase'
 
 export const metadata: Metadata = {
@@ -7,5 +9,6 @@ export const metadata: Metadata = {
 }
 
 export default function InTimePage() {
-  return <InTimeShowcase />
+  return <CaseStudy project={getProjectStudy('intime')}><InTimeShowcase /></CaseStudy>
 }
+

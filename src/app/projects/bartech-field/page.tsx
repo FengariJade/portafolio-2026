@@ -1,11 +1,10 @@
 import type { Metadata } from 'next'
-import BartechFieldShowcase from '@/components/projects/bartech-field/BartechFieldShowcase'
+import CaseStudy from '@/components/projects/CaseStudy'
+import { getProjectStudy } from '@/data/caseStudies'
 
-export const metadata: Metadata = {
-  title: 'Bartech Field | Case Study',
-  description: 'Sanitized portfolio-ready case study for the Bartech Field internal operations platform.',
-}
+const project = getProjectStudy('bartech-field')
+export const metadata: Metadata = { title: `${project.name} | Kevin Velez`, description: project.description[0] }
 
-export default function BartechFieldPage() {
-  return <BartechFieldShowcase />
+export default function ProjectPage() {
+  return <CaseStudy project={project} />
 }

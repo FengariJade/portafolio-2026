@@ -1,0 +1,6 @@
+export const projectScrollRequest = 'portfolio:project-scroll'
+export const projectReturnRequest = 'portfolio:project-return'
+export const projectSceneEvent = 'portfolio:project-scene'
+export const portfolioHomeRequest = 'portfolio:home'
+export const portfolioLayoutEvent = 'portfolio:layout'
+export const contactCloseRequest = 'portfolio:contact-close'
