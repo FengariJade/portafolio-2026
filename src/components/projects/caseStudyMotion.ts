@@ -40,7 +40,7 @@ export function mountCaseStudyMotion(root: HTMLElement) {
     if (intro) {
       const timeline = reveal(intro, 'top 98%')
       timeline
-        .fromTo(intro.querySelector('[data-case-kicker]'), { x: -26, opacity: 0 }, {
+        .fromTo(intro.querySelector('[data-case-kicker]'), { x: compact ? -10 : -26, opacity: 0 }, {
           x: 0, opacity: 1, duration: .52, clearProps: 'transform,opacity',
         }, 0)
         .fromTo(intro.querySelectorAll('[data-case-title-word]'), {
@@ -61,25 +61,24 @@ export function mountCaseStudyMotion(root: HTMLElement) {
     const presentation = root.querySelector<HTMLElement>('[data-case-presentation]')
     if (presentation) {
       const timeline = reveal(presentation, 'top 92%')
-      timeline
-        .fromTo(presentation.querySelector('[data-case-device-art]'), {
+      if (!compact) timeline.fromTo(presentation.querySelector('[data-case-device-art]'), {
           clipPath: 'inset(9% 18% 9% 18% round 24px)', opacity: .15,
         }, {
           clipPath: 'inset(0% 0% 0% 0% round 0px)', opacity: 1,
           duration: .86, ease: 'power3.inOut', clearProps: 'clipPath,opacity',
         }, 0)
-        .fromTo(presentation.querySelector('[data-case-desktop]'), {
-          xPercent: compact ? -6 : -12, yPercent: 12, rotation: -4,
-          rotationY: compact ? -4 : -12, scale: .89, opacity: 0,
+      timeline.fromTo(presentation.querySelector('[data-case-desktop]'), {
+          xPercent: compact ? 0 : -12, yPercent: compact ? 9 : 12, rotation: compact ? 0 : -4,
+          rotationY: compact ? 0 : -12, scale: compact ? .98 : .89, opacity: 0,
         }, {
           xPercent: 0, yPercent: 0, rotation: 0, rotationY: 0, scale: 1, opacity: 1,
-          duration: .96, ease: 'expo.out', clearProps: 'transform,opacity',
+          duration: compact ? .72 : .96, ease: 'expo.out', clearProps: 'transform,opacity',
         }, .09)
         .fromTo(presentation.querySelector('[data-case-phone]'), {
-          xPercent: 38, yPercent: 28, rotation: 14, scale: .78, opacity: 0,
+          xPercent: compact ? 10 : 38, yPercent: compact ? 18 : 28, rotation: compact ? 5 : 14, scale: compact ? .92 : .78, opacity: 0,
         }, {
           xPercent: 0, yPercent: 0, rotation: 0, scale: 1, opacity: 1,
-          duration: .94, ease: 'back.out(1.35)', clearProps: 'transform,opacity',
+          duration: compact ? .76 : .94, ease: 'back.out(1.35)', clearProps: 'transform,opacity',
         }, .27)
         .fromTo(presentation.querySelector('[data-case-device-caption]'), { y: 12, opacity: 0 }, {
           y: 0, opacity: 1, duration: .58, clearProps: 'transform,opacity',
@@ -105,7 +104,7 @@ export function mountCaseStudyMotion(root: HTMLElement) {
       const timeline = reveal(section)
       drawRule(timeline, section)
       const kicker = section.querySelector<HTMLElement>('[data-case-kicker]')
-      if (kicker) timeline.fromTo(kicker, { x: -18, opacity: 0 }, {
+      if (kicker) timeline.fromTo(kicker, { x: compact ? -8 : -18, opacity: 0 }, {
         x: 0, opacity: 1, duration: .5, clearProps: 'transform,opacity',
       }, 0)
       const heading = section.querySelector<HTMLElement>('[data-case-heading]')
@@ -121,7 +120,7 @@ export function mountCaseStudyMotion(root: HTMLElement) {
       const timeline = reveal(feature, 'top 92%')
       timeline
         .fromTo(feature, {
-          clipPath: fromLeft ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)', opacity: .25,
+          clipPath: compact ? 'inset(0 0 85% 0)' : fromLeft ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)', opacity: compact ? .65 : .25,
         }, {
           clipPath: 'inset(0 0 0 0)', opacity: 1, duration: .75,
           ease: 'power3.inOut', clearProps: 'clipPath,opacity',
@@ -132,7 +131,7 @@ export function mountCaseStudyMotion(root: HTMLElement) {
           rotation: 45, scale: 1, opacity: 1, duration: .64,
           ease: 'back.out(1.8)', clearProps: 'transform,opacity',
         }, .2)
-        .fromTo(feature.querySelectorAll('h3, p'), { x: fromLeft ? -18 : 18, y: 9, opacity: 0 }, {
+        .fromTo(feature.querySelectorAll('h3, p'), { x: compact ? 0 : fromLeft ? -18 : 18, y: 9, opacity: 0 }, {
           x: 0, y: 0, opacity: 1, stagger: .085, clearProps: 'transform,opacity',
         }, .28)
     })
@@ -149,15 +148,15 @@ export function mountCaseStudyMotion(root: HTMLElement) {
       if (stage && mask) reveal(stage, 'top 105%').fromTo(mask, {
         yPercent: 0, autoAlpha: 1,
       }, {
-        yPercent: 100, autoAlpha: 1, duration: 1.05, ease: 'power2.inOut',
+        yPercent: 100, autoAlpha: 1, duration: compact ? .8 : 1.05, ease: 'power2.inOut',
       }, 0)
     })
 
     root.querySelectorAll<HTMLElement>('[data-case-story-item]').forEach((item, index) => {
       const timeline = reveal(item, 'top 92%')
       timeline
-        .fromTo(item.querySelector('h3'), { x: index % 2 ? 24 : -24, opacity: 0 }, {
-          x: 0, opacity: 1, duration: .56, clearProps: 'transform,opacity',
+        .fromTo(item.querySelector('h3'), { x: compact ? 0 : index % 2 ? 24 : -24, y: compact ? 8 : 0, opacity: 0 }, {
+          x: 0, y: 0, opacity: 1, duration: .56, clearProps: 'transform,opacity',
         }, 0)
         .fromTo(item.querySelector('p'), { y: 20, opacity: 0 }, {
           y: 0, opacity: 1, clearProps: 'transform,opacity',
@@ -178,9 +177,9 @@ export function mountCaseStudyMotion(root: HTMLElement) {
       drawRule(timeline, navigation)
       timeline
         .fromTo(navigation.querySelectorAll('a'), {
-          x: (index: number) => index % 2 ? 28 : -28, opacity: 0,
+          x: (index: number) => compact ? 0 : index % 2 ? 28 : -28, y: compact ? 12 : 0, opacity: 0,
         }, {
-          x: 0, opacity: 1, stagger: .09, clearProps: 'transform,opacity',
+          x: 0, y: 0, opacity: 1, stagger: .09, clearProps: 'transform,opacity',
         }, .08)
         .fromTo(root.querySelector('[data-case-return]'), { y: 12, opacity: 0 }, {
           y: 0, opacity: 1, duration: .5, clearProps: 'transform,opacity',

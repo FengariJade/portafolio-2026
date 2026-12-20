@@ -21,11 +21,12 @@ const designBeats: AccentBeat[] = [
   ['identity', .25, .46, .68, .89, [-80, 150, -26, 46, .65], [-50, 142, 22, -38, .62]],
 ]
 
-function pose([x, y, rotation, pitch, scale]: AccentPose) {
-  return { xPercent: x, yPercent: y, rotation, rotationX: pitch, scale }
+function pose([x, y, rotation, pitch, scale]: AccentPose, compact: boolean) {
+  const travel = compact ? .48 : 1
+  return { xPercent: x * travel, yPercent: y * travel, rotation: rotation * travel, rotationX: pitch * travel, scale }
 }
 
-function addAccents(sequence: gsap.core.Timeline, scene: HTMLElement, attribute: string, beats: AccentBeat[], start: number, end: number) {
+function addAccents(sequence: gsap.core.Timeline, scene: HTMLElement, attribute: string, beats: AccentBeat[], start: number, end: number, compact: boolean) {
   const span = end - start
   beats.forEach(([name, enter, visible, hide, gone, arrival, departure]) => {
     const mark = scene.querySelector(`[${attribute}="${name}"] [data-accent-motion]`)
@@ -38,20 +39,20 @@ function addAccents(sequence: gsap.core.Timeline, scene: HTMLElement, attribute:
     // The opacity timing is separate so the physical overshoot stays fully visible.
     sequence
       .fromTo(mark, {
-        ...pose(arrival), transformPerspective: 650, transformOrigin: '50% 50%',
+        ...pose(arrival, compact), transformPerspective: 650, transformOrigin: '50% 50%',
       }, {
-        ...pose([0, 0, 0, 0, 1]), duration: entranceDuration, ease: 'back.out(1.55)',
+        ...pose([0, 0, 0, 0, 1], compact), duration: entranceDuration, ease: 'back.out(1.55)',
       }, enterAt)
       .fromTo(mark, { autoAlpha: 0 }, { autoAlpha: 1, duration: entranceDuration * .48, ease: 'power2.out' }, enterAt)
-      .to(mark, { ...pose(departure), duration: exitDuration, ease: 'power2.in' }, leaveAt)
+      .to(mark, { ...pose(departure, compact), duration: exitDuration, ease: 'power2.in' }, leaveAt)
       .to(mark, { autoAlpha: 0, duration: exitDuration * .65, ease: 'power1.in' }, leaveAt + exitDuration * .35)
   })
 }
 
-export function addProjectTitleAccents(sequence: gsap.core.Timeline, intro: HTMLElement, start: number, end: number) {
-  addAccents(sequence, intro, 'data-title-accent', projectBeats, start, end)
+export function addProjectTitleAccents(sequence: gsap.core.Timeline, intro: HTMLElement, start: number, end: number, compact = false) {
+  addAccents(sequence, intro, 'data-title-accent', projectBeats, start, end, compact)
 }
 
-export function addDesignTitleAccents(sequence: gsap.core.Timeline, bridge: HTMLElement, start: number, end: number) {
-  addAccents(sequence, bridge, 'data-design-sticker', designBeats, start, end)
+export function addDesignTitleAccents(sequence: gsap.core.Timeline, bridge: HTMLElement, start: number, end: number, compact = false) {
+  addAccents(sequence, bridge, 'data-design-sticker', designBeats, start, end, compact)
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
 import Image from 'next/image'
 import { ArrowLeft, ArrowRight, Expand, Moon, Pause, Play, Sun, X } from 'lucide-react'
 import type { ProjectCapture } from '@/data/priorityStudies'
@@ -52,6 +52,8 @@ export default function CaptureViewer({ captures, title, es }: { captures: Proje
   const stage = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const hideTimer = useRef<ReturnType<typeof setTimeout>>()
+  const gesture = useRef<{ id: number; x: number; y: number } | null>(null)
+  const suppressImageClick = useRef(false)
   const { active: selected, previous, pending, direction } = carousel
   const active = captures[selected]
   const count = captures.length
@@ -136,6 +138,24 @@ export default function CaptureViewer({ captures, title, es }: { captures: Proje
   function openImage() {
     setExpanded(true)
     dialog.current?.showModal()
+  }
+
+  function startSwipe(event: PointerEvent<HTMLElement>) {
+    suppressImageClick.current = false
+    if (event.pointerType === 'mouse' || count < 2 || !event.isPrimary) return
+    gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY }
+    reveal()
+  }
+
+  function finishSwipe(event: PointerEvent<HTMLElement>) {
+    const start = gesture.current
+    gesture.current = null
+    if (!start || start.id !== event.pointerId) return
+    const dx = event.clientX - start.x
+    const dy = event.clientY - start.y
+    if (Math.abs(dx) < 42 || Math.abs(dx) <= Math.abs(dy) * 1.3) return
+    suppressImageClick.current = event.currentTarget.tagName === 'BUTTON'
+    step(dx < 0 ? 1 : -1)
   }
 
   function recordRatio(src: string, img: HTMLImageElement) {
@@ -223,7 +243,10 @@ export default function CaptureViewer({ captures, title, es }: { captures: Proje
           onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardActive(false) }}
           onKeyDown={handleKeys}
         >
-          <button className={styles.imageButton} data-slide-direction={slideDirection} type="button" onClick={openImage} aria-label={es ? 'Ver captura ampliada' : 'View enlarged screenshot'}>
+          <button className={styles.imageButton} data-slide-direction={slideDirection} type="button"
+            onPointerDown={startSwipe} onPointerUp={finishSwipe} onPointerCancel={() => { gesture.current = null }}
+            onClick={event => { if (suppressImageClick.current && event.detail !== 0) suppressImageClick.current = false; else openImage() }}
+            aria-label={es ? 'Ver captura ampliada' : 'View enlarged screenshot'}>
             {renderSlides('(max-width: 700px) 100vw, 90vw', 'main')}
           </button>
           <span className={styles.viewerRevealMask} data-case-viewer-mask aria-hidden="true" />
@@ -242,7 +265,10 @@ export default function CaptureViewer({ captures, title, es }: { captures: Proje
       </figure>
       <dialog ref={dialog} className={styles.dialog} onClose={() => setExpanded(false)} onKeyDown={handleKeys} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
         <button type="button" className={styles.close} onClick={() => dialog.current?.close()} aria-label={es ? 'Cerrar captura' : 'Close screenshot'}><X size={24} /></button>
-        <div className={styles.dialogSlideStage} data-slide-direction={slideDirection}>{renderSlides('95vw', 'dialog')}</div>
+        <div className={styles.dialogSlideStage} data-slide-direction={slideDirection}
+          onPointerDown={startSwipe} onPointerUp={finishSwipe} onPointerCancel={() => { gesture.current = null }}>
+          {renderSlides('95vw', 'dialog')}
+        </div>
         {count > 1 && <>
           <div className={styles.dialogArrows}>
             <button type="button" onClick={() => step(-1)} aria-label={es ? 'Captura anterior' : 'Previous screenshot'}><ArrowLeft size={22} /></button>

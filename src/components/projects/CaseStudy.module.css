@@ -93,7 +93,7 @@
 .viewer[data-theme="dark"] { --viewer-surface: #1b1b1e; color: #f5f3ef; }
 .viewerStage { position: relative; isolation: isolate; container-type: inline-size; width: min(100%, calc(78svh * var(--capture-ratio))); aspect-ratio: var(--capture-ratio); margin-inline: auto; overflow: hidden; border-radius: 9px; outline: 1px solid #1112; box-shadow: 0 8px 25px #0002; background: #111; transition: width .32s ease, aspect-ratio .32s ease; }
 .viewerRevealMask { position: absolute; inset: -48px 0 0; z-index: 3; pointer-events: none; visibility: hidden; background: var(--viewer-surface); mask-image: linear-gradient(to bottom, transparent, #000 48px); }
-.imageButton { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; cursor: zoom-in; }
+.imageButton { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; cursor: zoom-in; touch-action: pan-y pinch-zoom; }
 .captureImage { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #121212; }
 .imageButton[data-slide-direction="forward"], .dialogSlideStage[data-slide-direction="forward"] { --slide-start: 100%; --slide-end: -100%; }
 .imageButton[data-slide-direction="backward"], .dialogSlideStage[data-slide-direction="backward"] { --slide-start: -100%; --slide-end: 100%; }
@@ -147,31 +147,34 @@
 .returnLink:hover { background: var(--ink); color: var(--paper); }
 .dialog { position: fixed; padding: 0; border: 0; background: #101012; max-width: 96vw; width: min(96vw, 1450px); max-height: 94vh; overflow: hidden; margin: auto; border-radius: 8px; }
 .dialog::backdrop { background: #101012e8; backdrop-filter: blur(10px); }
-.dialogSlideStage { position: relative; width: 100%; height: min(88vh, 900px); overflow: hidden; }
+.dialogSlideStage { position: relative; width: 100%; height: min(88vh, 900px); overflow: hidden; touch-action: pan-y pinch-zoom; }
 .dialog .thumbnailRail { bottom: 12px; }
 .close { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #171717; border: 1px solid #fff4; color: #fff; z-index: 3; }
 
 @media(max-width: 740px) {
-  .header { padding-block: 14px; }
+  .page { overflow-x: clip; }
+  .header { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 7px; padding-block: 14px; }
   .wordmark { font-size: 1.2rem; }
-  .headerLink { font-size: .75rem; gap: 5px; }
+  .headerLink { font-size: .75rem; gap: 5px; max-width: 100%; min-width: 0; }
+  .headerLink svg { flex: none; width: 16px; }
+  .headerLink span { overflow-wrap: anywhere; }
   .headerLink:last-child { text-align: right; }
   .intro, .overview, .story { grid-template-columns: 1fr; gap: 25px; }
   .intro { padding: 45px 0 28px; }
   .intro h1 { font-size: clamp(3rem, 12vw, 5rem); }
-  .presentationArt { padding: 27px 5% 23px; }
-  .desktopPosition { width: 82%; }
-  .phonePosition { width: 25%; right: 3%; }
+  .presentationArt { padding: 20px 5% 16px; }
+  .desktopPosition { width: 100%; }
+  .phonePosition { position: relative; width: 38%; margin-left: auto; margin-top: -18%; right: auto; bottom: auto; }
   .featureGrid { grid-template-columns: 1fr; }
   .galleryBar { flex-wrap: wrap; }
-  .galleryActions { margin-left: auto; }
+  .galleryActions { margin-left: auto; max-width: 100%; flex-wrap: wrap; justify-content: flex-end; }
   .themeSwitch button { padding: 6px 9px; }
   .caption { align-items: start; flex-direction: column; }
   .caption > span { text-align: left; }
   .demo { flex-direction: column; align-items: flex-start; padding: 20px; }
   .viewerStage { max-width: 100%; }
   .viewerArrows { inset-inline: 5px; }
-  .viewerArrows button { width: 32px; height: 32px; }
+  .viewerArrows button { width: 38px; height: 38px; }
   .thumbnailRail { bottom: 5px; padding: 3px; max-width: calc(100% - 12px); }
 }
 @media(hover: none), (pointer: coarse) {

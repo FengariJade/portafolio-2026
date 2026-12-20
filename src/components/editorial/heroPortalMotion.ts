@@ -133,3 +133,31 @@ export function mountHeroPortal(root: HTMLElement, hero: HTMLElement, about: HTM
     field.style.removeProperty('opacity')
   }
 }
+
+export function mountMobileHeroPortal(root: HTMLElement, hero: HTMLElement, about: HTMLElement) {
+  const portal = root.querySelector<HTMLElement>('[data-hero-portal]')
+  const field = portal?.querySelector<HTMLElement>('[data-portal-field]')
+  const composition = hero.querySelector<HTMLElement>('[data-hero-composition]')
+  const incoming = about.querySelector<HTMLElement>('[data-about-content]')
+  const figure = hero.querySelector<HTMLElement>('[data-hero-figure]')
+  if (!portal || !field || !composition || !incoming || !figure) return
+
+  const prism = figure.querySelector('[data-prism-fallback]')
+  if (prism) gsap.fromTo(prism, { rotation: -7, svgOrigin: '320 320' }, {
+    rotation: 12, ease: 'none',
+    scrollTrigger: { trigger: figure, start: 'top bottom', end: 'bottom top', scrub: .35 },
+  })
+  const transition = gsap.timeline({
+    defaults: { ease: 'sine.inOut' },
+    scrollTrigger: { trigger: hero, start: 'bottom 95%', end: 'bottom 22%', scrub: .25 },
+  })
+    .fromTo(composition, { scale: 1, opacity: 1 }, { scale: 1.06, opacity: .72, duration: 1 }, 0)
+    .fromTo(figure, { y: 0 }, { y: -22, duration: 1 }, 0)
+    .fromTo(portal, { autoAlpha: 0 }, { autoAlpha: 1, duration: .45 }, 0)
+    .to(field, { opacity: .65, duration: .45 }, 0)
+    .to(field, { opacity: 0, duration: .55 }, .45)
+    .to(portal, { autoAlpha: 0, duration: .55 }, .45)
+    .fromTo(incoming, { y: 32, scale: .97, opacity: .6 }, { y: 0, scale: 1, opacity: 1, duration: .72 }, .28)
+
+  return () => transition.revert()
+}

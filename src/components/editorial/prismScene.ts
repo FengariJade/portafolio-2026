@@ -67,6 +67,20 @@ export function mountPrism(stage: HTMLElement) {
     frame = undefined
     turn(.35)
   }
+  const touchLayout = window.matchMedia('(max-width: 767px) and (pointer: coarse)')
+  let visible = false
+  function turnOnScroll() {
+    if (!touchLayout.matches || !visible) return
+    const bounds = stage.getBoundingClientRect()
+    const relative = gsap.utils.clamp(0, 1, (bounds.top + bounds.height / 2) / Math.max(window.innerHeight, 1))
+    turn(.35 + (.5 - relative) * .68)
+  }
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    if (visible) turnOnScroll()
+  })
+  visibility.observe(stage)
+  window.addEventListener('scroll', turnOnScroll, { passive: true })
   function showFallback() { delete stage.dataset.prismRendered }
   stage.addEventListener('pointerenter', enter)
   stage.addEventListener('pointermove', move)
@@ -75,6 +89,8 @@ export function mountPrism(stage: HTMLElement) {
 
   return () => {
     resize.disconnect()
+    visibility.disconnect()
+    window.removeEventListener('scroll', turnOnScroll)
     turn.tween.kill()
     stage.removeEventListener('pointerenter', enter)
     stage.removeEventListener('pointermove', move)

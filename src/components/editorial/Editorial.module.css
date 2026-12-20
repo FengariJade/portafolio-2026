@@ -671,6 +671,7 @@
 .site[data-motion='on'] [data-magnetic]:hover::before { clip-path: inset(0); }
 
 @media (max-width: 767px) {
+  .site { overflow-x: clip; }
   .heroCopy { grid-column: 1 / -1; padding-bottom: 24px; }
   .heroFigure { grid-column: 1 / -1; }
   .heroName { font-size: clamp(4rem, 19vw, 9rem); }
@@ -682,6 +683,70 @@
   .designGrid { grid-template-columns: minmax(0, 1fr); }
   .contactDialogGrid { grid-template-columns: minmax(0, 1fr); }
   .contactDialogGrid .form { padding-right: 0; }
+  .knowledgeStage[data-workspace-compact] {
+    --folder-width: min(72vw, 310px);
+    height: clamp(440px, 60svh, 540px);
+    overflow: clip;
+  }
+  .knowledgeStage[data-workspace-compact] .workspaceHeading { align-self: start; width: 100%; padding: 10px 3px 0; }
+  .knowledgeStage[data-workspace-compact] .workspaceHeading > p + p { margin-top: 9px; }
+  .knowledgeStage[data-workspace-compact] .workspaceTools {
+    inset: 108px 0 12px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-content: center;
+    justify-items: center;
+    gap: 8px 4px;
+  }
+  .knowledgeStage[data-workspace-compact] .workspaceTool {
+    position: relative;
+    inset: auto;
+    translate: none;
+    width: 100%;
+    font-size: .62rem;
+  }
+  .knowledgeStage[data-workspace-compact] .workspaceTool:last-child { grid-column: 2 / 4; }
+  .knowledgeStage[data-workspace-compact] .workspaceToolBadge { width: calc(clamp(29px, 8vw, 42px) * var(--tool-size, 1)); }
+  .knowledgeStage[data-workspace-compact] .workspaceToolInner { gap: 3px; }
+  .knowledge:has(.knowledgeStage[data-workspace-compact]) .knowledgeContent { margin-top: 0; padding-top: 20px; }
+
+  .projectScroll[data-mobile-project-motion] .projectIntro {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-height: clamp(335px, 54svh, 460px);
+    padding: 75px 0;
+    margin-bottom: 0;
+    overflow: clip;
+  }
+  .projectScroll[data-mobile-project-motion] .projectTitle { position: relative; z-index: 1; font-size: clamp(2.3rem, 10.6vw, 5.2rem); }
+  .projectScroll[data-mobile-project-motion] .projectTitle [data-project-letter] { display: inline-block; }
+  .projectScroll[data-mobile-project-motion] .projectCaption { position: relative; z-index: 1; }
+  .projectScroll[data-mobile-project-motion] .titleAccents { position: absolute; display: block; inset: 0; pointer-events: none; }
+  .projectScroll[data-mobile-project-motion] .titleAccent { width: auto; }
+  .projectScroll[data-mobile-project-motion] .titleSticker { font-size: clamp(.78rem, 3.2vw, 1.13rem); }
+  .projectScroll[data-mobile-project-motion] .titleAccent[data-title-accent='prism'] { width: clamp(52px, 16vw, 84px); top: 86%; left: 76%; }
+  .projectScroll[data-mobile-project-motion] .titleAccent[data-title-accent='interface'],
+  .projectScroll[data-mobile-project-motion] .titleAccent[data-title-accent='craft'] { left: 23%; top: 14%; }
+  .projectScroll[data-mobile-project-motion] .titleAccent[data-title-accent='usability'],
+  .projectScroll[data-mobile-project-motion] .titleAccent[data-title-accent='responsive'] { left: 76%; top: 14%; }
+  .projectScroll[data-mobile-project-motion] .titleAccent[data-title-accent='interaction'] { left: 23%; top: 87%; }
+  .projectScroll[data-mobile-project-motion] .titleAccent[data-title-accent='development'] { left: 75%; top: 87%; }
+  .projectScroll[data-mobile-project-motion] .projectEnter { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-top: 8px; padding: 0 12px; font-weight: 650; }
+  .projectScroll[data-mobile-project-motion] .projectRail { scroll-margin-top: 18px; }
+  .projectScroll[data-mobile-project-motion] .track [data-project-item] { display: flex; flex-direction: column; }
+  .projectScroll[data-mobile-project-motion] .caseTrail { display: flex; order: 2; align-items: center; gap: 8px; height: 25px; margin-top: 5px; color: color-mix(in srgb, var(--case-color) 55%, var(--muted)); }
+  .projectScroll[data-mobile-project-motion] .caseTrail svg { flex: 1; min-width: 0; height: 100%; }
+  .projectScroll[data-mobile-project-motion] .caseTrail span { font-size: .51rem; white-space: nowrap; }
+  .projectScroll[data-mobile-project-motion] .designBridge { position: relative; display: grid; place-items: center; min-height: clamp(210px, 36svh, 320px); overflow: clip; margin-top: 25px; }
+  .projectScroll[data-mobile-project-motion] .designBridgeTitle { font-size: clamp(1.85rem, 8.8vw, 4rem); }
+  .projectScroll[data-mobile-project-motion] .designSolid { width: clamp(46px, 15vw, 80px); left: 12%; top: 10%; }
+  .projectScroll[data-mobile-project-motion] .titleAccent[data-design-sticker='prototype'] { left: 77%; top: 17%; }
+  .projectScroll[data-mobile-project-motion] .titleAccent[data-design-sticker='identity'] { left: 27%; top: 85%; }
+  .work:has(.projectScroll[data-mobile-project-motion]) .design { margin-top: 0; }
+  .work:has(.projectScroll[data-mobile-project-motion]) .design > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 @media (min-width: 768px) {

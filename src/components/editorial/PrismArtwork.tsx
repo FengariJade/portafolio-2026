@@ -27,7 +27,7 @@ export default function PrismArtwork() {
           <path d="M320 63v514M63 320h514M124 507l391-374M133 128l377 384" strokeDasharray="3 7" />
           <path d="M39 48h18m-9-9v18m544-9h18m-9-9v18M39 592h18m-9-9v18m544-9h18m-9-9v18" strokeOpacity=".75" />
         </g>
-        <g className={styles.prismFallback} stroke="#342348" strokeWidth="1.6" strokeLinejoin="round">
+        <g className={styles.prismFallback} data-prism-fallback stroke="#342348" strokeWidth="1.6" strokeLinejoin="round">
           <path d="m136 245 254-98 121 104-48 146-254 98-121-104z" fill="#6953a8" transform="translate(35 36)" />
           <path d="m136 245 254-98 121 104-48 146-254 98-121-104zM208 280l-27 82 63 55 156-61 26-80-64-55z" fill="url(#prismFace)" fillRule="evenodd" />
           <path d="m390 147 35 36 121 104-35-36z" fill="#f4d9fc" />

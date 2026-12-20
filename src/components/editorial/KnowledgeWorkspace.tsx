@@ -56,7 +56,7 @@ export default function KnowledgeWorkspace({ es, title }: { es: boolean; title: 
           <path d="m210 140 18 10v20l-18 10-18-10v-20Zm0 0v20m-18-10 18 10 18-10m-18 10v20" stroke="#452d63" strokeWidth="1.5" />
           <path d="M56 214h23m-23 7h15m276 0h17" stroke="#452d63" strokeOpacity=".46" />
         </svg>
-        <p className={styles.folderCaption}>{es ? 'Cargando . . .' : 'Loading . . .'}</p>
+        <p className={styles.folderCaption} data-folder-caption>{es ? 'Cargando . . .' : 'Loading . . .'}</p>
       </div>
     </div>
   )

@@ -5,8 +5,9 @@ import Lenis from 'lenis'
 import { contactCloseRequest, portfolioHomeRequest, portfolioLayoutEvent, projectReturnRequest } from './portfolioMotionEvents'
 import { mountProjectSequence } from './projectSequence'
 import { mountKnowledgeWorkspace } from './knowledgeWorkspaceMotion'
-import { mountHeroPortal } from './heroPortalMotion'
+import { mountHeroPortal, mountMobileHeroPortal } from './heroPortalMotion'
 import { initMenu } from './menuMotion'
+import { mountMobileProjectMotion } from './mobileProjectMotion'
 
 function initHero(hero: HTMLElement, desktop: boolean, portal: boolean) {
   const lines = hero.querySelectorAll(portal ? '[data-hero-line]:not([data-portal-gap])' : '[data-hero-line]')
@@ -76,11 +77,12 @@ function initTrajectory(section: HTMLElement) {
   })
 }
 
-function initKnowledge(section: HTMLElement, animateWorkspace: boolean) {
-  const releaseWorkspace = animateWorkspace ? mountKnowledgeWorkspace(section) : undefined
-  if (releaseWorkspace) return releaseWorkspace
+function initKnowledge(section: HTMLElement, animateWorkspace: boolean, compact: boolean) {
+  const releaseWorkspace = animateWorkspace || compact ? mountKnowledgeWorkspace(section, compact) : undefined
+  if (releaseWorkspace && !compact) return releaseWorkspace
 
-  sectionEntry(section)
+  const content = compact ? section.querySelector<HTMLElement>('[data-workspace-content]') : section
+  if (content) sectionEntry(content)
   section.querySelectorAll<HTMLElement>('[data-motion-skill-group]').forEach(group => {
     gsap.timeline({
       defaults: { duration: .58, ease: 'power3.out' },
@@ -88,10 +90,11 @@ function initKnowledge(section: HTMLElement, animateWorkspace: boolean) {
     })
       .from(group.querySelector('h3'), { x: -13, opacity: .3, clearProps: 'transform,opacity' }, 0)
       .from(group.querySelectorAll('[data-motion-skill]'), {
-        y: 19, opacity: .18, clipPath: 'inset(0 0 70% 0)', stagger: .045,
+        y: compact ? 12 : 19, opacity: .18, clipPath: 'inset(0 0 70% 0)', stagger: .045,
         clearProps: 'transform,opacity,clipPath',
       }, .07)
   })
+  return releaseWorkspace
 }
 
 const cardEntrances = [
@@ -106,7 +109,7 @@ const cardEntrances = [
   { x: 40, y: 18, rotation: 3.3, scale: .95 },
 ]
 
-function initDesignGallery(design: HTMLElement) {
+function initDesignGallery(design: HTMLElement, compact: boolean) {
   const entrances = new Map<Element, gsap.core.Timeline>()
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -123,11 +126,11 @@ function initDesignGallery(design: HTMLElement) {
       paused: true,
     })
       .from(card.querySelector('[data-design-image]'), {
-        clipPath: fromLeft ? 'inset(0 72% 0 0)' : 'inset(0 0 0 72%)',
-        opacity: .45, clearProps: 'clipPath,opacity',
+        clipPath: compact ? 'inset(0 0 84% 0)' : fromLeft ? 'inset(0 72% 0 0)' : 'inset(0 0 0 72%)',
+        opacity: compact ? 1 : .45, clearProps: 'clipPath,opacity',
       })
       .from(card.querySelector('[data-design-orbit]'), {
-        xPercent: fromLeft ? 34 : -34, scale: .74, opacity: 0, clearProps: 'transform,opacity',
+        xPercent: (fromLeft ? 1 : -1) * (compact ? 16 : 34), scale: .74, opacity: 0, clearProps: 'transform,opacity',
       }, .08)
       .from(card.querySelector('[data-design-caption]'), {
         y: 16, opacity: .5, duration: .55, clearProps: 'transform,opacity',
@@ -156,12 +159,13 @@ function initCardFlips(rail: HTMLElement) {
   return () => observer.disconnect()
 }
 
-function initProjects(root: HTMLElement, section: HTMLElement, lenis?: Lenis) {
+function initProjects(root: HTMLElement, section: HTMLElement, compact: boolean, lenis?: Lenis) {
   const rail = section.querySelector<HTMLElement>('#project-track')
   if (!rail) return
   sectionEntry(section)
   const releaseFlips = initCardFlips(rail)
   const releaseSequence = lenis && mountProjectSequence(root, section, rail, lenis)
+  const releaseMobile = compact ? mountMobileProjectMotion(section) : undefined
 
   gsap.fromTo(section.querySelector('[data-motion-progress]'), { scaleX: .08 }, {
     scaleX: 1, ease: 'none', scrollTrigger: {
@@ -170,7 +174,7 @@ function initProjects(root: HTMLElement, section: HTMLElement, lenis?: Lenis) {
   })
 
   const design = section.querySelector<HTMLElement>('#design')
-  const releaseDesign = design && initDesignGallery(design)
+  const releaseDesign = design && initDesignGallery(design, compact)
   if (releaseSequence) return () => {
     releaseFlips()
     releaseDesign?.()
@@ -181,15 +185,29 @@ function initProjects(root: HTMLElement, section: HTMLElement, lenis?: Lenis) {
     Array.from(rail.querySelectorAll<HTMLElement>('[data-project-item]')).flatMap((item, index) => {
       const card = item.querySelector('[data-motion-case]')
       if (!card) return []
+      const entrance = gsap.timeline({ paused: true })
+        .fromTo(card, compact ? { y: 16, scale: .98, opacity: .82 } : { ...cardEntrances[index % cardEntrances.length], opacity: .64 }, {
+          x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, duration: .66 + (index % 3) * .075,
+          ease: 'power3.out', immediateRender: false, clearProps: 'transform,opacity',
+        }, 0)
+        .fromTo(card.querySelector('[data-motion-card-title]'), { y: 8, opacity: .65 }, { y: 0, opacity: 1, duration: .48, ease: 'power3.out', immediateRender: false }, .1)
+        .fromTo(card.querySelector('[data-window-sweep]'), { xPercent: -96, opacity: .34 }, { xPercent: 100, opacity: 0, duration: .85, ease: 'power2.out', immediateRender: false }, .04)
+      if (compact) entrance
+        .fromTo(card.querySelector('[data-case-frame]'), { clipPath: index % 2 ? 'inset(0 16% 0 0)' : 'inset(0 0 0 16%)' }, {
+          clipPath: 'inset(0 0 0 0)', duration: .56, ease: 'power2.out', immediateRender: false, clearProps: 'clipPath',
+        }, 0)
+        .fromTo(card.querySelector('[data-motif-figure]'), { y: -10, rotation: index % 2 ? 20 : -20, scale: .78, opacity: .45 }, {
+          y: 0, rotation: 0, scale: 1, opacity: 1, duration: .6, ease: 'back.out(1.35)', immediateRender: false, clearProps: 'transform,opacity',
+        }, .08)
+        .fromTo(card.querySelector('[data-case-geometry]'), { rotation: 25, opacity: 0 }, {
+          rotation: 0, opacity: .65, duration: .55, immediateRender: false, clearProps: 'transform,opacity',
+        }, .17)
+        .fromTo(item.querySelector('[data-case-trail]'), { y: -4, opacity: .2 }, {
+          y: 0, opacity: 1, duration: .5, immediateRender: false, clearProps: 'transform,opacity',
+        }, .22)
       return [[item, {
         highlight: gsap.quickTo(card.querySelector('[data-motion-case-highlight]'), 'scaleX', { duration: .46, ease: 'power3.out' }),
-        reveal: gsap.timeline({ paused: true })
-          .fromTo(card, { ...cardEntrances[index % cardEntrances.length], opacity: .64 }, {
-            x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, duration: .66 + (index % 3) * .075,
-            ease: 'power3.out', immediateRender: false, clearProps: 'transform,opacity',
-          }, 0)
-          .fromTo(card.querySelector('[data-motion-card-title]'), { y: 8, opacity: .65 }, { y: 0, opacity: 1, duration: .48, ease: 'power3.out', immediateRender: false }, .1)
-          .fromTo(card.querySelector('[data-window-sweep]'), { xPercent: -96, opacity: .34 }, { xPercent: 100, opacity: 0, duration: .85, ease: 'power2.out', immediateRender: false }, .04),
+        reveal: entrance,
       }] as const]
     }),
   )
@@ -212,6 +230,7 @@ function initProjects(root: HTMLElement, section: HTMLElement, lenis?: Lenis) {
         reveal(item)
       } else {
         inFrame.delete(item)
+        if (compact) revealed.delete(item)
       }
     })
   }, { root: rail, threshold: [.28, .79] })
@@ -225,6 +244,7 @@ function initProjects(root: HTMLElement, section: HTMLElement, lenis?: Lenis) {
   return () => {
     releaseFlips()
     releaseDesign?.()
+    releaseMobile?.()
     observer.disconnect()
     railObserver.disconnect()
   }
@@ -406,6 +426,7 @@ export function startPortfolioMotion(root: HTMLElement) {
     pointer: '(hover: hover) and (pointer: fine)',
   }, context => {
     const desktop = Boolean(context.conditions?.desktop)
+    const compact = Boolean(context.conditions?.mobile)
     const workspace = Boolean(context.conditions?.knowledgePin)
     const pointer = desktop && Boolean(context.conditions?.pointer)
     const cleanups: Array<(() => void) | undefined> = []
@@ -423,19 +444,21 @@ export function startPortfolioMotion(root: HTMLElement) {
         root.removeEventListener(portfolioHomeRequest, goHome)
         gsap.ticker.remove(tick)
         lenis.destroy()
-      }, initPrism(root))
+      })
     }
+    cleanups.push(initPrism(root))
     const hero = root.querySelector<HTMLElement>('#intro')
     const about = root.querySelector<HTMLElement>('#about')
     const portal = context.conditions?.heroPortal && hero && about ? mountHeroPortal(root, hero, about) : undefined
     if (portal) cleanups.push(portal)
     if (hero) cleanups.push(initHero(hero, desktop, Boolean(portal)))
+    if (compact && hero && about) cleanups.push(mountMobileHeroPortal(root, hero, about))
 
     const sections = {
       about: (section: HTMLElement) => { if (!portal) initAbout(section) },
       trajectory: initTrajectory,
-      skills: (section: HTMLElement) => initKnowledge(section, workspace),
-      projects: (section: HTMLElement) => initProjects(root, section, context.conditions?.projectPin ? lenis : undefined),
+      skills: (section: HTMLElement) => initKnowledge(section, workspace, compact),
+      projects: (section: HTMLElement) => initProjects(root, section, compact, context.conditions?.projectPin ? lenis : undefined),
       contact: initFooter,
     }
     for (const [id, init] of Object.entries(sections)) {
